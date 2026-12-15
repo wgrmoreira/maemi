@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MA&MI Curso de Espanhol Iniciante</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --duo-green: #58cc02;
+      --duo-green-dark: #46a302;
+      --duo-blue: #1cb0f6;
+      --duo-blue-dark: #1899d6;
+      --duo-red: #ff4b4b;
+      --duo-red-dark: #ea2b2b;
+      --duo-gold: #ffc800;
+      --duo-gold-dark: #e5a500;
+      --duo-purple: #ce82ff;
+      --duo-purple-dark: #a560e8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f7f9fa;
+      color: #3c3c3c;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .btn-3d {
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+      user-select: none;
+      cursor: pointer;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .btn-green {
+      background-color: var(--duo-green);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--duo-green-dark);
+    }
+    .btn-green:hover:not(:disabled) {
+      background-color: #61e002;
+    }
+    .btn-green:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--duo-green-dark);
+    }
+    .btn-green:disabled {
+      background-color: #e5e5e5;
+      color: #afafaf;
+      box-shadow: 0 4px 0 #d0d0d0;
+      cursor: not-allowed;
+    }
+
+    .btn-blue {
+      background-color: var(--duo-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--duo-blue-dark);
+    }
+    .btn-blue:hover:not(:disabled) {
+      background-color: #2bc0ff;
+    }
+    .btn-blue:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--duo-blue-dark);
+    }
+
+    .btn-red {
+      background-color: var(--duo-red);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--duo-red-dark);
+    }
+    .btn-red:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--duo-red-dark);
+    }
+
+    .btn-gold {
+      background-color: var(--duo-gold);
+      color: #5a3e00;
+      box-shadow: 0 4px 0 var(--duo-gold-dark);
+    }
+    .btn-gold:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--duo-gold-dark);
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: #4b4b4b;
+      border: 2px solid #e5e5e5;
+      box-shadow: 0 3px 0 #e5e5e5;
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: #f7f7f7;
+    }
+    .btn-outline:active:not(:disabled) {
+      box-shadow: 0 1px 0 #e5e5e5;
+      transform: translateY(2px);
+    }
+    .btn-outline.selected {
+      background-color: #ddf4ff;
+      border-color: #84d8ff;
+      color: #1899d6;
+      box-shadow: 0 3px 0 #84d8ff;
+    }
+    .btn-outline.correct-card {
+      background-color: #d7ffb8;
+      border-color: #58cc02;
+      color: #46a302;
+      box-shadow: 0 3px 0 #58cc02;
+    }
+    .btn-outline.wrong-card {
+      background-color: #ffdfe0;
+      border-color: #ff4b4b;
+      color: #ea2b2b;
+      box-shadow: 0 3px 0 #ff4b4b;
+    }
+
+    .word-chip {
+      background-color: #ffffff;
+      border: 2px solid #e5e5e5;
+      box-shadow: 0 3px 0 #e5e5e5;
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 15px;
+      color: #3c3c3c;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s ease;
+      user-select: none;
+    }
+    .word-chip:active:not(.chip-used) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #e5e5e5;
+    }
+    .word-chip.chip-used {
+      background-color: #e5e5e5;
+      border-color: #e5e5e5;
+      color: transparent;
+      box-shadow: none;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .path-node {
+      width: 74px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      position: relative;
+    }
+    .path-node:active {
+      transform: translateY(4px);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float {
+      animation: floatSlow 2.6s ease-in-out infinite;
+    }
+
+    .safe-bottom {
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col items-center bg-[#f7f9fa]">
+
+  <div id="app" class="w-full max-w-[540px] min-h-[100dvh] bg-white sm:shadow-sm sm:border-x sm:border-gray-200 flex flex-col relative">
+
+    <!-- ==================== TELA INICIAL (WELCOME / SPLASH) ==================== -->
+    <div id="welcome-screen" class="hidden flex-col flex-1 min-h-[100dvh] bg-gradient-to-b from-[#fffdf5] via-white to-[#f2fce9] px-6 py-8 justify-between items-center text-center">
+      <div class="w-full flex justify-end">
+        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-700 border border-amber-200">
+          Nível Iniciante • A1
+        </span>
+      </div>
+
+      <div class="flex-1 flex flex-col items-center justify-center max-w-sm w-full space-y-6 animate-pop">
+        <!-- Logo Chihuahua Puppy Head -->
+        <div class="relative animate-float">
+          <div class="w-36 h-36 rounded-[36px] bg-gradient-to-br from-[#ffc800] to-[#ff9600] p-1.5 shadow-lg flex items-center justify-center border-4 border-white">
+            <div class="w-full h-full rounded-[28px] bg-[#fff8e1] flex items-center justify-center">
+              <!-- Cute Chihuahua Puppy Head SVG -->
+              <svg width="112" height="112" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Cachorrinho Chihuahua MA&MI">
+                <!-- Left Big Chihuahua Ear -->
+                <path d="M26 52 L14 14 C13 10 18 8 22 11 L46 34 Z" fill="#D99B52" stroke="#6B4226" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M26 44 L19 20 L40 36 Z" fill="#F7B2B7"/>
+                <!-- Right Big Chihuahua Ear -->
+                <path d="M94 52 L106 14 C107 10 102 8 98 11 L74 34 Z" fill="#D99B52" stroke="#6B4226" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M94 44 L101 20 L80 36 Z" fill="#F7B2B7"/>
+                <!-- Round Apple-Dome Head -->
+                <ellipse cx="60" cy="64" rx="36" ry="33" fill="#E8B272" stroke="#6B4226" stroke-width="3"/>
+                <!-- Cream Forehead / Cheeks Marking -->
+                <ellipse cx="60" cy="74" rx="26" ry="20" fill="#FFF3DC"/>
+                <path d="M55 42 C58 50 62 50 65 42" stroke="#FFF3DC" stroke-width="6" stroke-linecap="round"/>
+                <!-- Big Expressive Eyes -->
+                <circle cx="43" cy="58" r="8.5" fill="#2A1B12"/>
+                <circle cx="77" cy="58" r="8.5" fill="#2A1B12"/>
+                <circle cx="45.5" cy="55" r="2.8" fill="#FFFFFF"/>
+                <circle cx="79.5" cy="55" r="2.8" fill="#FFFFFF"/>
+                <circle cx="40.5" cy="60.5" r="1.3" fill="#FFFFFF"/>
+                <circle cx="74.5" cy="60.5" r="1.3" fill="#FFFFFF"/>
+                <!-- Cute Eyebrows -->
+                <ellipse cx="42" cy="46" rx="4.5" ry="2.2" fill="#FFF3DC"/>
+                <ellipse cx="78" cy="46" rx="4.5" ry="2.2" fill="#FFF3DC"/>
+                <!-- Nose & Happy Smile -->
+                <ellipse cx="60" cy="70" rx="6.5" ry="4.5" fill="#2A1B12"/>
+                <ellipse cx="58.5" cy="68.8" rx="2" ry="1" fill="#6B5B52"/>
+                <path d="M60 74.5 V78" stroke="#6B4226" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M52 79 C55 84 60 83 60 78 C60 83 65 84 68 79" stroke="#6B4226" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <!-- Little Pink Tongue -->
+                <path d="M56.5 82 C56.5 88 63.5 88 63.5 82 Z" fill="#FF6B8B" stroke="#6B4226" stroke-width="1.5"/>
+                <!-- Spanish Flag Collar Tag -->
+                <rect x="40" y="94" width="40" height="8" rx="4" fill="#AA151B" stroke="#6B4226" stroke-width="2"/>
+                <circle cx="60" cy="102" r="5" fill="#F1BF00" stroke="#6B4226" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+          <span class="absolute -bottom-2 -right-2 bg-[#58cc02] text-white text-xs font-black px-2.5 py-1 rounded-full border-2 border-white shadow-sm">
+            ¡Guau!
+          </span>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-3xl font-black tracking-tight text-gray-800">
+            MA&amp;MI
+          </div>
+          <h1 class="text-lg font-extrabold text-[#46a302]">
+            Curso de Espanhol Iniciante
+          </h1>
+          <p class="text-sm font-semibold text-gray-500">
+            Centenas de variações de exercícios, pontuação diária e testes a cada 3 dias!
+          </p>
+        </div>
+
+        <!-- Name Form -->
+        <div class="w-full space-y-3 pt-2">
+          <div class="text-left">
+            <label for="welcome-name-input" class="block text-xs font-extrabold uppercase tracking-wide text-gray-500 mb-1.5">
+              Como você se chama?
+            </label>
+            <input id="welcome-name-input" type="text" maxlength="24" placeholder="Digite seu nome..." class="w-full rounded-2xl border-2 border-gray-200 bg-white px-4 py-3.5 font-extrabold text-base text-gray-800 focus:outline-none focus:border-[#58cc02] transition" />
+          </div>
+          <button id="btn-welcome-start" type="button" class="w-full py-4 rounded-2xl btn-3d btn-green font-extrabold text-base uppercase tracking-wide">
+            Começar a Estudar
+          </button>
+        </div>
+      </div>
+
+      <p class="text-xs font-bold text-gray-400 pt-4">
+        Seu progresso fica salvo automaticamente neste dispositivo.
+      </p>
+    </div>
+
+    <!-- ==================== HOME / TABS VIEW ==================== -->
+    <div id="home-screen" class="hidden flex-col flex-1">
+      <!-- Top Stats Header -->
+      <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b-2 border-gray-100 px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+        <button id="btn-open-welcome" type="button" class="flex items-center gap-2 text-left hover:opacity-85 transition" title="Ver Tela Inicial">
+          <!-- Mini Chihuahua Logo -->
+          <div class="w-9 h-9 rounded-xl bg-[#fff8e1] border-2 border-amber-300 flex items-center justify-center shrink-0">
+            <svg width="28" height="28" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M26 52 L14 14 C13 10 18 8 22 11 L46 34 Z" fill="#D99B52" stroke="#6B4226" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M94 52 L106 14 C107 10 102 8 98 11 L74 34 Z" fill="#D99B52" stroke="#6B4226" stroke-width="5" stroke-linejoin="round"/>
+              <ellipse cx="60" cy="64" rx="36" ry="33" fill="#E8B272" stroke="#6B4226" stroke-width="5"/>
+              <ellipse cx="60" cy="74" rx="25" ry="19" fill="#FFF3DC"/>
+              <circle cx="43" cy="58" r="8" fill="#2A1B12"/>
+              <circle cx="77" cy="58" r="8" fill="#2A1B12"/>
+              <ellipse cx="60" cy="70" rx="6.5" ry="4.5" fill="#2A1B12"/>
+            </svg>
+          </div>
+          <div class="leading-tight min-w-0">
+            <div class="font-black text-gray-800 text-sm tracking-tight">MA&amp;MI</div>
+            <div class="text-[10px] font-extrabold text-[#46a302] truncate">Espanhol A1</div>
+          </div>
+        </button>
+
+        <div class="flex items-center gap-2.5 sm:gap-3.5">
+          <div class="flex items-center gap-1 font-extrabold text-orange-500 text-xs sm:text-sm" title="Dias estudados">
+            <span>🔥</span>
+            <span id="stat-streak">0</span>
+          </div>
+          <div class="flex items-center gap-1 font-extrabold text-amber-500 text-xs sm:text-sm" title="XP Total">
+            <span>⚡</span>
+            <span id="stat-xp">0</span>
+          </div>
+          <div class="flex items-center gap-1 font-extrabold text-rose-500 text-xs sm:text-sm" title="Vidas">
+            <span>❤️</span>
+            <span id="stat-hearts">5</span>
+          </div>
+          <button id="btn-sound-toggle" type="button" class="w-8 h-8 rounded-xl border-2 border-gray-200 flex items-center justify-center text-sm text-gray-600 hover:bg-gray-50 active:scale-95 transition" title="Ativar/Desativar sons">
+            🔊
+          </button>
+        </div>
+      </header>
+
+      <!-- Tab Content Area -->
+      <main id="tab-content" class="flex-1 overflow-y-auto pb-24">
+        <!-- TAB: APRENDER -->
+        <section id="tab-learn" class="px-4 py-5 space-y-5">
+          <!-- Personalized Hero Banner -->
+          <div class="bg-gradient-to-r from-[#58cc02] to-[#46a302] rounded-2xl p-4 text-white shadow-sm flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-2xl bg-[#fff8e1] border-2 border-white flex items-center justify-center shrink-0 animate-float">
+              <svg width="44" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M26 52 L14 14 C13 10 18 8 22 11 L46 34 Z" fill="#D99B52" stroke="#6B4226" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M26 44 L19 20 L40 36 Z" fill="#F7B2B7"/>
+                <path d="M94 52 L106 14 C107 10 102 8 98 11 L74 34 Z" fill="#D99B52" stroke="#6B4226" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M94 44 L101 20 L80 36 Z" fill="#F7B2B7"/>
+                <ellipse cx="60" cy="64" rx="36" ry="33" fill="#E8B272" stroke="#6B4226" stroke-width="4"/>
+                <ellipse cx="60" cy="74" rx="25" ry="19" fill="#FFF3DC"/>
+                <circle cx="43" cy="58" r="8" fill="#2A1B12"/>
+                <circle cx="77" cy="58" r="8" fill="#2A1B12"/>
+                <circle cx="45" cy="55.5" r="2.5" fill="#FFFFFF"/>
+                <circle cx="79" cy="55.5" r="2.5" fill="#FFFFFF"/>
+                <ellipse cx="60" cy="70" rx="6" ry="4" fill="#2A1B12"/>
+                <path d="M52 78 C55 83 60 82 60 77 C60 82 65 83 68 78" stroke="#6B4226" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-lime-100">MA&amp;MI Espanhol Iniciante</div>
+              <h1 id="hero-greeting" class="text-lg font-black leading-tight">¡Hola! Bora praticar?</h1>
+              <p class="text-xs text-lime-50 mt-0.5 font-semibold">Cada lição gera novas variações para você treinar.</p>
+            </div>
+          </div>
+
+          <!-- Daily Score & 3-Day Test Card -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Today's Score -->
+            <div class="border-2 border-gray-200 rounded-2xl p-3.5 bg-white space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wide text-gray-500">Pontuação de Hoje</span>
+                <span id="today-xp-label" class="text-xs font-black text-amber-500">0 / 50 XP</span>
+              </div>
+              <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+                <div id="daily-goal-bar" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <div class="text-[11px] font-bold text-gray-400">Salvo dia a dia automaticamente</div>
+            </div>
+
+            <!-- 3-Day Review Test Card -->
+            <div id="three-day-card" class="border-2 border-purple-200 bg-purple-50/60 rounded-2xl p-3.5 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wide text-purple-700">Teste a cada 3 dias</span>
+                <span id="three-day-badge" class="text-xs font-black text-purple-600">0 / 3 dias</span>
+              </div>
+              <button id="btn-start-3day-test" type="button" class="w-full py-2 rounded-xl btn-3d btn-blue text-xs font-extrabold uppercase tracking-wide">
+                Fazer Teste (10 Perguntas)
+              </button>
+            </div>
+          </div>
+
+          <!-- Endless Mixed Practice Button -->
+          <button id="btn-mixed-practice" type="button" class="w-full py-3.5 px-4 rounded-2xl btn-3d btn-gold flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 text-left">
+              <span class="text-2xl">🎲</span>
+              <div>
+                <div class="font-black text-sm sm:text-base leading-tight">Treino Variado (Centenas de Combinações)</div>
+                <div class="text-xs font-bold opacity-85">Gera 8 exercícios aleatórios misturando todas as unidades</div>
+              </div>
+            </div>
+            <span class="font-black text-lg">→</span>
+          </button>
+
+          <!-- Learning Path Units -->
+          <div id="units-list" class="space-y-5 pb-4"></div>
+        </section>
+
+        <!-- TAB: VOCABULÁRIO -->
+        <section id="tab-vocab" class="hidden px-4 py-5 space-y-4">
+          <div>
+            <h2 class="text-xl font-black text-gray-800">Caderno de Vocabulário</h2>
+            <p class="text-sm text-gray-500 font-semibold">Toque em qualquer palavra para ouvir a pronúncia em espanhol.</p>
+          </div>
+          <div id="vocab-filters" class="flex gap-2 overflow-x-auto pb-1"></div>
+          <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- TAB: EVOLUÇÃO & CONQUISTAS -->
+        <section id="tab-profile" class="hidden px-4 py-5 space-y-5">
+          <!-- User Card -->
+          <div class="border-2 border-gray-200 rounded-2xl p-4 flex items-center gap-3.5 bg-white">
+            <div class="w-14 h-14 rounded-2xl bg-[#fff8e1] border-2 border-amber-300 flex items-center justify-center shrink-0">
+              🐶
+            </div>
+            <div class="flex-1 min-w-0">
+              <h2 id="profile-user-name" class="text-lg font-black text-gray-800 truncate">Estudante</h2>
+              <p class="text-xs text-gray-500 font-bold">MA&amp;MI Espanhol Iniciante (A1)</p>
+              <div class="flex flex-wrap gap-2.5 mt-1 text-xs font-extrabold">
+                <span class="text-amber-500" id="profile-xp">0 XP</span>
+                <span class="text-gray-300">•</span>
+                <span class="text-orange-500" id="profile-days">0 dias estudados</span>
+              </div>
+            </div>
+            <button id="btn-change-name" type="button" class="px-3 py-1.5 rounded-xl btn-3d btn-outline text-xs font-extrabold shrink-0">
+              Editar Nome
+            </button>
+          </div>
+
+          <!-- Daily Evolution Chart -->
+          <div class="border-2 border-gray-200 rounded-2xl p-4 bg-white space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-black text-gray-800">Evolução Diária (XP)</h3>
+                <p class="text-xs font-semibold text-gray-500">Pontuação registrada dia a dia</p>
+              </div>
+              <span id="chart-today-badge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-700">Hoje: 0 XP</span>
+            </div>
+            <div class="relative h-56 w-full">
+              <canvas id="evolution-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Achievements -->
+          <div>
+            <h3 class="text-base font-black text-gray-800 mb-3">Suas Conquistas</h3>
+            <div id="achievements-list" class="space-y-3"></div>
+          </div>
+
+          <div class="pt-2 border-t border-gray-100">
+            <button id="btn-reset-progress" type="button" class="w-full py-3 rounded-2xl btn-3d btn-outline text-sm font-extrabold text-rose-500">
+              Resetar Progresso
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation Bar -->
+      <nav class="sticky bottom-0 z-20 bg-white border-t-2 border-gray-200 px-3 py-2 safe-bottom flex justify-around items-center">
+        <button type="button" data-tab="learn" class="nav-tab flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl font-extrabold text-xs text-[#1cb0f6] bg-sky-50 border-2 border-sky-200">
+          <span class="text-xl">🏠</span>
+          <span>Aprender</span>
+        </button>
+        <button type="button" data-tab="vocab" class="nav-tab flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl font-extrabold text-xs text-gray-500 border-2 border-transparent hover:bg-gray-50">
+          <span class="text-xl">📖</span>
+          <span>Vocabulário</span>
+        </button>
+        <button type="button" data-tab="profile" class="nav-tab flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl font-extrabold text-xs text-gray-500 border-2 border-transparent hover:bg-gray-50">
+          <span class="text-xl">📊</span>
+          <span>Evolução</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ==================== LESSON PLAYER SCREEN ==================== -->
+    <div id="lesson-screen" class="hidden flex-col flex-1 min-h-[100dvh] bg-white">
+      <div class="px-4 pt-4 pb-2 flex items-center gap-3">
+        <button id="btn-exit-lesson" type="button" class="w-9 h-9 rounded-xl flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-600 font-black text-xl transition" title="Sair da lição">
+          ✕
+        </button>
+        <div class="flex-1 h-4 bg-gray-200 rounded-full overflow-hidden relative">
+          <div id="lesson-progress-bar" class="h-full bg-[#58cc02] rounded-full transition-all duration-300 relative" style="width: 0%">
+            <div class="absolute top-1 left-2 right-2 h-1 bg-white/30 rounded-full"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 font-extrabold text-rose-500 text-base">
+          <span>❤️</span>
+          <span id="lesson-hearts">5</span>
+        </div>
+      </div>
+
+      <div class="px-4 py-1 flex items-center justify-between">
+        <span id="exercise-type-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-sky-50 text-[#1899d6] border border-sky-200">
+          Exercício
+        </span>
+        <span id="exercise-counter" class="text-xs font-extrabold text-gray-400">1 / 8</span>
+      </div>
+
+      <div id="exercise-body" class="flex-1 px-4 py-4 flex flex-col justify-between overflow-y-auto"></div>
+
+      <div id="lesson-footer" class="border-t-2 border-gray-100 px-4 py-4 safe-bottom bg-white transition-colors duration-200">
+        <div id="footer-check-state" class="flex items-center justify-between gap-3">
+          <button id="btn-skip-exercise" type="button" class="px-4 py-3.5 rounded-2xl btn-3d btn-outline font-extrabold text-sm text-gray-500 uppercase tracking-wide">
+            Pular
+          </button>
+          <button id="btn-check-answer" type="button" disabled class="flex-1 py-3.5 rounded-2xl btn-3d btn-green font-extrabold text-base uppercase tracking-wide">
+            Verificar
+          </button>
+        </div>
+
+        <div id="footer-feedback-state" class="hidden space-y-3 animate-pop">
+          <div class="flex items-start gap-3">
+            <div id="feedback-icon" class="w-9 h-9 rounded-full flex items-center justify-center text-lg font-black shrink-0 mt-0.5"></div>
+            <div class="flex-1 min-w-0">
+              <div id="feedback-title" class="font-black text-lg leading-tight"></div>
+              <div id="feedback-detail" class="text-sm font-bold mt-0.5 break-words"></div>
+            </div>
+          </div>
+          <button id="btn-next-exercise" type="button" class="w-full py-3.5 rounded-2xl btn-3d font-extrabold text-base uppercase tracking-wide">
+            Continuar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== LESSON COMPLETE SCREEN ==================== -->
+    <div id="complete-screen" class="hidden flex-col flex-1 min-h-[100dvh] bg-white px-6 py-8 justify-between items-center text-center">
+      <div class="flex-1 flex flex-col items-center justify-center max-w-sm w-full space-y-6 animate-pop">
+        <div class="text-6xl animate-float">🎉</div>
+        <div>
+          <h2 id="complete-title" class="text-2xl sm:text-3xl font-black text-amber-500">¡Lição Concluída!</h2>
+          <p id="complete-unit-name" class="text-gray-500 font-bold mt-1">Você arrasou!</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 w-full">
+          <div class="border-2 border-amber-300 bg-amber-50 rounded-2xl p-4">
+            <div class="text-xs font-extrabold uppercase text-amber-600">XP Ganho</div>
+            <div id="complete-xp" class="text-2xl font-black text-amber-500 mt-1">+25 XP</div>
+          </div>
+          <div class="border-2 border-lime-300 bg-lime-50 rounded-2xl p-4">
+            <div class="text-xs font-extrabold uppercase text-lime-700">Precisão</div>
+            <div id="complete-accuracy" class="text-2xl font-black text-[#58cc02] mt-1">100%</div>
+          </div>
+        </div>
+
+        <div id="complete-milestone-banner" class="hidden w-full border-2 border-purple-300 bg-purple-50 rounded-2xl p-4 space-y-2">
+          <div class="text-sm font-black text-purple-700">🎯 Você completou 3 dias de estudo!</div>
+          <p class="text-xs font-bold text-purple-600">O Teste de Revisão do Ciclo está pronto para testar seus conhecimentos.</p>
+        </div>
+      </div>
+
+      <button id="btn-back-home" type="button" class="w-full max-w-sm py-4 rounded-2xl btn-3d btn-green font-extrabold text-base uppercase tracking-wide safe-bottom">
+        Continuar
+      </button>
+    </div>
+
+    <!-- ==================== IN-PAGE MODAL ==================== -->
+    <div id="app-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-xl animate-pop text-center">
+        <div id="modal-emoji" class="text-5xl">🐶</div>
+        <h3 id="modal-title" class="text-xl font-black text-gray-800">Aviso</h3>
+        <p id="modal-message" class="text-sm font-semibold text-gray-600"></p>
+        <div id="modal-extra" class="hidden"></div>
+        <div id="modal-actions" class="flex flex-col gap-2.5 pt-2"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ==================== RICH BEGINNER SPANISH CORPUS ====================
+    const UNITS = [
+      {
+        id: 'u1',
+        number: 1,
+        title: 'Saudações e Cortesia',
+        subtitle: 'Cumprimentos, apresentações e educação',
+        color: '#58cc02',
+        darkColor: '#46a302',
+        icon: '👋',
+        vocab: [
+          { es: 'Hola', pt: 'Olá', emoji: '👋' },
+          { es: 'Buenos días', pt: 'Bom dia', emoji: '☀️' },
+          { es: 'Buenas tardes', pt: 'Boa tarde', emoji: '🌤️' },
+          { es: 'Buenas noches', pt: 'Boa noite', emoji: '🌙' },
+          { es: '¿Cómo estás?', pt: 'Como você está?', emoji: '😊' },
+          { es: 'Muy bien', pt: 'Muito bem', emoji: '👍' },
+          { es: 'Me llamo...', pt: 'Eu me chamo...', emoji: '🪪' },
+          { es: 'Mucho gusto', pt: 'Muito prazer', emoji: '🤝' },
+          { es: 'Por favor', pt: 'Por favor', emoji: '🙏' },
+          { es: 'Muchas gracias', pt: 'Muito obrigado', emoji: '💐' },
+          { es: 'De nada', pt: 'De nada', emoji: '😌' },
+          { es: 'Perdón', pt: 'Com licença / Desculpe', emoji: '🙋' },
+          { es: 'Hasta mañana', pt: 'Até amanhã', emoji: '🌅' },
+          { es: 'Adiós', pt: 'Tchau / Adeus', emoji: '🚶' }
+        ],
+        sentences: [
+          { es: 'Hola, ¿cómo estás?', pt: 'Olá, como você está?', tip: 'Perguntas em espanhol sempre começam com "¿".' },
+          { es: 'Buenos días, mucho gusto.', pt: 'Bom dia, muito prazer.', tip: '"Mucho gusto" significa "Muito prazer".' },
+          { es: 'Estoy muy bien, gracias.', pt: 'Estou muito bem, obrigado.', tip: '"Estoy" vem do verbo "estar".' },
+          { es: 'Buenas tardes, por favor.', pt: 'Boa tarde, por favor.', tip: '"Tardes" é feminino em espanhol: "Buenas tardes".' },
+          { es: 'Hasta mañana, adiós.', pt: 'Até amanhã, tchau.', tip: '"Hasta" significa "até".' },
+          { es: 'Perdón, ¿cómo te llamas?', pt: 'Com licença, como você se chama?', tip: '"¿Cómo te llamas?" pergunta o nome de alguém.' }
+        ],
+        blanks: [
+          { before: '¡Hola! Me', after: 'Ana.', hint: 'Olá! Eu me chamo Ana.', ans: 'llamo', opts: ['llamo', 'estás', 'tengo', 'voy'], tip: '"Me llamo" = Eu me chamo.' },
+          { before: 'Buenos', after: ', señor.', hint: 'Bom dia, senhor.', ans: 'días', opts: ['días', 'noches', 'tardes', 'gusto'], tip: '"Buenos días" é masculino plural.' },
+          { before: 'Muchas', after: ', amigo.', hint: 'Muito obrigado, amigo.', ans: 'gracias', opts: ['gracias', 'favor', 'nada', 'hola'], tip: '"Muchas gracias" = Muito obrigado(a).' },
+          { before: '¿Cómo', after: 'hoy?', hint: 'Como você está hoje?', ans: 'estás', opts: ['estás', 'llamo', 'tengo', 'soy'], tip: '"¿Cómo estás?" pergunta como a pessoa está.' }
+        ]
+      },
+      {
+        id: 'u2',
+        number: 2,
+        title: 'Comida e Bebida',
+        subtitle: 'Alimentos, bebidas e pedidos no restaurante',
+        color: '#1cb0f6',
+        darkColor: '#1899d6',
+        icon: '🍎',
+        vocab: [
+          { es: 'El agua', pt: 'A água', emoji: '💧' },
+          { es: 'El pan', pt: 'O pão', emoji: '🥖' },
+          { es: 'La manzana', pt: 'A maçã', emoji: '🍎' },
+          { es: 'El café', pt: 'O café', emoji: '☕' },
+          { es: 'La leche', pt: 'O leite', emoji: '🥛' },
+          { es: 'El queso', pt: 'O queijo', emoji: '🧀' },
+          { es: 'El arroz', pt: 'O arroz', emoji: '🍚' },
+          { es: 'La fruta', pt: 'A fruta', emoji: '🍓' },
+          { es: 'El jugo', pt: 'O suco', emoji: '🧃' },
+          { es: 'Quiero', pt: 'Eu quero', emoji: '🙋' },
+          { es: 'Comer', pt: 'Comer', emoji: '🍽️' },
+          { es: 'Beber', pt: 'Beber', emoji: '🥤' },
+          { es: 'La cuenta', pt: 'A conta', emoji: '🧾' }
+        ],
+        sentences: [
+          { es: 'Quiero un café, por favor.', pt: 'Eu quero um café, por favor.', tip: '"Quiero" significa "(eu) quero".' },
+          { es: 'Yo bebo agua fría.', pt: 'Eu bebo água fria.', tip: '"Agua" usa artigo "el" no singular, mas é palavra feminina (agua fría).' },
+          { es: 'Quiero comer pan con queso.', pt: 'Eu quero comer pão com queijo.', tip: '"Con" significa "com".' },
+          { es: 'La manzana es muy dulce.', pt: 'A maçã é muito doce.', tip: '"Dulce" significa "doce".' },
+          { es: 'La cuenta, por favor.', pt: 'A conta, por favor.', tip: 'Frase essencial para pedir a conta no restaurante.' },
+          { es: 'Me gusta el jugo de fruta.', pt: 'Eu gosto de suco de fruta.', tip: '"Me gusta" significa "eu gosto".' }
+        ],
+        blanks: [
+          { before: 'Yo quiero', after: 'agua.', hint: 'Eu quero beber água.', ans: 'beber', opts: ['beber', 'comer', 'llamo', 'vivir'], tip: '"Beber" = beber.' },
+          { before: 'Quiero', after: 'una manzana.', hint: 'Eu quero comer uma maçã.', ans: 'comer', opts: ['comer', 'beber', 'tengo', 'soy'], tip: '"Comer" = comer.' },
+          { before: 'El pan con', after: 'es rico.', hint: 'O pão com queijo é gostoso.', ans: 'queso', opts: ['queso', 'cuenta', 'agua', 'leche'], tip: '"Queso" = queijo.' },
+          { before: 'La', after: ', por favor.', hint: 'A conta, por favor.', ans: 'cuenta', opts: ['cuenta', 'manzana', 'fruta', 'leche'], tip: '"La cuenta" = a conta.' }
+        ]
+      },
+      {
+        id: 'u3',
+        number: 3,
+        title: 'Família, Casa e Pets',
+        subtitle: 'Pessoas queridas, lar e nosso chihuahua',
+        color: '#ce82ff',
+        darkColor: '#a560e8',
+        icon: '🐶',
+        vocab: [
+          { es: 'La madre', pt: 'A mãe', emoji: '👩' },
+          { es: 'El padre', pt: 'O pai', emoji: '👨' },
+          { es: 'El hermano', pt: 'O irmão', emoji: '👦' },
+          { es: 'La hermana', pt: 'A irmã', emoji: '👧' },
+          { es: 'El hijo', pt: 'O filho', emoji: '🧒' },
+          { es: 'La abuela', pt: 'A avó', emoji: '👵' },
+          { es: 'El amigo', pt: 'O amigo', emoji: '🧑' },
+          { es: 'El perro', pt: 'O cachorro', emoji: '🐶' },
+          { es: 'El gato', pt: 'O gato', emoji: '🐱' },
+          { es: 'La casa', pt: 'A casa', emoji: '🏠' },
+          { es: 'Tengo', pt: 'Eu tenho', emoji: '🤲' },
+          { es: 'Vive', pt: 'Mora / Vive', emoji: '📍' }
+        ],
+        sentences: [
+          { es: 'Tengo un perro pequeño.', pt: 'Eu tenho um cachorro pequeno.', tip: '"Pequeño" significa "pequeno".' },
+          { es: 'Mi madre vive en una casa.', pt: 'Minha mãe mora em uma casa.', tip: '"Vivir" também significa "morar".' },
+          { es: 'Yo tengo dos hermanos.', pt: 'Eu tenho dois irmãos.', tip: '"Dos" = dois.' },
+          { es: 'Mi hermana tiene un gato.', pt: 'Minha irmã tem um gato.', tip: '"Tiene" = ela/ele tem.' },
+          { es: 'El amigo de mi padre es bueno.', pt: 'O amigo do meu pai é bom.', tip: '"De mi" = do meu / da minha.' },
+          { es: 'La abuela está en la casa.', pt: 'A avó está na casa.', tip: '"En la casa" = na casa.' }
+        ],
+        blanks: [
+          { before: 'Yo', after: 'un perro chihuahua.', hint: 'Eu tenho um cachorro chihuahua.', ans: 'tengo', opts: ['tengo', 'tienes', 'vive', 'soy'], tip: '"Tengo" = eu tenho.' },
+          { before: 'Mi', after: 'se llama Sofía.', hint: 'Minha irmã se chama Sofía.', ans: 'hermana', opts: ['hermana', 'hermano', 'padre', 'perro'], tip: '"Hermana" (feminino) = irmã.' },
+          { before: 'Mi padre', after: 'en Brasil.', hint: 'Meu pai mora no Brasil.', ans: 'vive', opts: ['vive', 'tengo', 'bebo', 'como'], tip: '"Vive" = mora / vive.' },
+          { before: 'El', after: 'es muy feliz.', hint: 'O cachorro é muito feliz.', ans: 'perro', opts: ['perro', 'casa', 'madre', 'abuela'], tip: '"El perro" = o cachorro.' }
+        ]
+      },
+      {
+        id: 'u4',
+        number: 4,
+        title: 'Números, Dias e Rotina',
+        subtitle: 'Contar, horários e atividades diárias',
+        color: '#ff9600',
+        darkColor: '#e07b00',
+        icon: '📅',
+        vocab: [
+          { es: 'Uno', pt: 'Um', emoji: '1️⃣' },
+          { es: 'Dos', pt: 'Dois', emoji: '2️⃣' },
+          { es: 'Tres', pt: 'Três', emoji: '3️⃣' },
+          { es: 'Cuatro', pt: 'Quatro', emoji: '4️⃣' },
+          { es: 'Cinco', pt: 'Cinco', emoji: '5️⃣' },
+          { es: 'Hoy', pt: 'Hoje', emoji: '📆' },
+          { es: 'Mañana', pt: 'Amanhã', emoji: '🌅' },
+          { es: 'Ayer', pt: 'Ontem', emoji: '⏪' },
+          { es: 'Trabajar', pt: 'Trabalhar', emoji: '💼' },
+          { es: 'Estudiar', pt: 'Estudar', emoji: '📚' },
+          { es: 'Dormir', pt: 'Dormir', emoji: '😴' },
+          { es: '¿Qué hora es?', pt: 'Que horas são?', emoji: '⏰' }
+        ],
+        sentences: [
+          { es: 'Hoy estudio español.', pt: 'Hoje eu estudo espanhol.', tip: '"Estudio" = eu estudo.' },
+          { es: 'Mañana voy a trabajar.', pt: 'Amanhã eu vou trabalhar.', tip: '"Voy a + verbo" = eu vou + verbo.' },
+          { es: 'Tengo tres libros nuevos.', pt: 'Eu tenho três livros novos.', tip: '"Tres" = três.' },
+          { es: '¿Qué hora es ahora?', pt: 'Que horas são agora?', tip: '"Ahora" = agora.' },
+          { es: 'Necesito dormir temprano.', pt: 'Eu preciso dormir cedo.', tip: '"Necesito" = eu preciso.' },
+          { es: 'Ayer comí dos manzanas.', pt: 'Ontem eu comi duas maçãs.', tip: '"Ayer" = ontem.' }
+        ],
+        blanks: [
+          { before: '¿Qué', after: 'es?', hint: 'Que horas são?', ans: 'hora', opts: ['hora', 'día', 'casa', 'año'], tip: 'Em espanhol pergunta-se no singular: "¿Qué hora es?".' },
+          { before: 'Mañana voy a', after: 'mucho.', hint: 'Amanhã eu vou estudar muito.', ans: 'estudiar', opts: ['estudiar', 'ayer', 'cinco', 'hora'], tip: '"Estudiar" = estudar.' },
+          { before: 'Tengo', after: 'perros.', hint: 'Eu tenho dois cachorros.', ans: 'dos', opts: ['dos', 'hoy', 'hora', 'dormir'], tip: '"Dos" = 2 (dois).' },
+          { before: '', after: 'es un buen día.', hint: 'Hoje é um bom dia.', ans: 'Hoy', opts: ['Hoy', 'Cinco', 'Dormir', 'Qué'], tip: '"Hoy" = hoje.' }
+        ]
+      },
+      {
+        id: 'u5',
+        number: 5,
+        title: 'Lugares e Viagem',
+        subtitle: 'Cidade, transporte e direções simples',
+        color: '#ff4b4b',
+        darkColor: '#ea2b2b',
+        icon: '✈️',
+        vocab: [
+          { es: 'La ciudad', pt: 'A cidade', emoji: '🏙️' },
+          { es: 'La calle', pt: 'A rua', emoji: '🛣️' },
+          { es: 'El hotel', pt: 'O hotel', emoji: '🏨' },
+          { es: 'El aeropuerto', pt: 'O aeroporto', emoji: '✈️' },
+          { es: 'La playa', pt: 'A praia', emoji: '🏖️' },
+          { es: 'El parque', pt: 'O parque', emoji: '🌳' },
+          { es: 'El autobús', pt: 'O ônibus', emoji: '🚌' },
+          { es: 'El tren', pt: 'O trem', emoji: '🚆' },
+          { es: '¿Dónde está?', pt: 'Onde fica?', emoji: '🗺️' },
+          { es: 'Aquí', pt: 'Aqui', emoji: '👇' },
+          { es: 'Cerca', pt: 'Perto', emoji: '📍' },
+          { es: 'Lejos', pt: 'Longe', emoji: '🔭' }
+        ],
+        sentences: [
+          { es: '¿Dónde está el hotel?', pt: 'Onde fica o hotel?', tip: '"¿Dónde está?" serve para perguntar localização.' },
+          { es: 'La playa está muy cerca.', pt: 'A praia fica muito perto.', tip: '"Cerca" = perto (cuidado: não é "cerca de" cerca física).' },
+          { es: 'Voy al parque en autobús.', pt: 'Eu vou ao parque de ônibus.', tip: '"Al" é a contração de "a + el".' },
+          { es: 'El aeropuerto está lejos de aquí.', pt: 'O aeroporto fica longe daqui.', tip: '"Lejos" = longe.' },
+          { es: 'Esta calle es muy bonita.', pt: 'Esta rua é muito bonita.', tip: '"Calle" (pronuncia-se "calhe" ou "caie") = rua.' },
+          { es: 'El tren llega hoy.', pt: 'O trem chega hoje.', tip: '"Llega" = chega.' }
+        ],
+        blanks: [
+          { before: '¿', after: 'está el baño?', hint: 'Onde fica o banheiro?', ans: 'Dónde', opts: ['Dónde', 'Cómo', 'Qué', 'Cuándo'], tip: '"Dónde" = onde.' },
+          { before: 'El hotel está', after: 'del parque.', hint: 'O hotel fica perto do parque.', ans: 'cerca', opts: ['cerca', 'tren', 'calle', 'playa'], tip: '"Cerca" = perto.' },
+          { before: 'Voy en', after: 'al trabajo.', hint: 'Eu vou de ônibus para o trabalho.', ans: 'autobús', opts: ['autobús', 'ciudad', 'hotel', 'aquí'], tip: '"Autobús" = ônibus.' },
+          { before: 'Me gusta ir a la', after: '.', hint: 'Eu gosto de ir à praia.', ans: 'playa', opts: ['playa', 'lejos', 'dónde', 'tren'], tip: '"La playa" = a praia.' }
+        ]
+      }
+    ];
+
+    const ACHIEVEMENTS = [
+      { id: 'first_xp', title: 'Primeiros Passos', desc: 'Ganhe seus primeiros 10 XP', icon: '🌱', check: (s) => s.xp >= 10 },
+      { id: 'streak_3', title: 'Disciplina de 3 Dias', desc: 'Estude por 3 dias diferentes', icon: '🔥', check: (s) => s.studyDays.length >= 3 },
+      { id: 'daily_50', title: 'Meta Batida', desc: 'Alcance 50 XP no total', icon: '⚡', check: (s) => s.xp >= 50 },
+      { id: 'test_master', title: 'Aprovado no Teste!', desc: 'Complete um Teste de 3 Dias', icon: '🎯', check: (s) => s.completedMilestones.length >= 1 },
+      { id: 'polyglot', title: 'Explorador A1', desc: 'Complete todas as 5 unidades', icon: '🎓', check: (s) => s.completedUnits.length >= 5 }
+    ];
+
+    // ==================== STATE & LOCALSTORAGE ====================
+    const STORAGE_KEY = 'mami_espanhol_v2';
+    function getTodayKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    let state = {
+      userName: '',
+      xp: 0,
+      hearts: 5,
+      soundEnabled: true,
+      completedUnits: [],
+      unitCompletions: {},
+      dailyScores: {},
+      studyDays: [],
+      completedMilestones: [],
+      activeTab: 'learn',
+      vocabFilter: 'all'
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        state = { ...state, ...parsed };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getDisplayName() {
+      return state.userName && state.userName.trim() ? state.userName.trim() : 'Amigo(a)';
+    }
+
+    // ==================== PROCEDURAL EXERCISE GENERATOR (HUNDREDS OF VARIATIONS) ====================
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function pickRandom(arr, count) {
+      return shuffle(arr).slice(0, count);
+    }
+
+    function buildDynamicExercises(sourceUnits, count = 8) {
+      const allVocab = sourceUnits.flatMap(u => u.vocab);
+      const allSentences = sourceUnits.flatMap(u => u.sentences);
+      const allBlanks = sourceUnits.flatMap(u => u.blanks);
+      const globalVocab = UNITS.flatMap(u => u.vocab);
+
+      const generated = [];
+      const typesCycle = shuffle(['visual_choice', 'word_bank', 'fill_blank', 'match_pairs', 'listening', 'type_answer', 'visual_choice', 'word_bank', 'match_pairs', 'listening']);
+
+      for (let i = 0; i < count; i++) {
+        const t = typesCycle[i % typesCycle.length];
+
+        if (t === 'visual_choice') {
+          const target = pickRandom(allVocab, 1)[0];
+          const distractors = pickRandom(globalVocab.filter(v => v.es !== target.es), 3);
+          const askEsToPt = Math.random() > 0.45;
+          const opts = shuffle([target, ...distractors]).map(v => ({
+            es: v.es,
+            emoji: v.emoji,
+            label: askEsToPt ? v.es : v.pt
+          }));
+          generated.push({
+            type: 'visual_choice',
+            badge: '🖼️ Múltipla Escolha',
+            prompt: askEsToPt ? `Qual destes significa "${target.pt}"?` : `O que significa "${target.es}"?`,
+            options: opts,
+            answer: askEsToPt ? target.es : target.pt,
+            tip: `"${target.es}" significa "${target.pt}".`
+          });
+        } else if (t === 'word_bank') {
+          const sent = pickRandom(allSentences, 1)[0];
+          const toPt = Math.random() > 0.4;
+          const targetStr = toPt ? sent.pt : sent.es;
+          const targetTokens = targetStr.split(' ');
+          const otherWords = shuffle(allSentences.filter(s => s.es !== sent.es).flatMap(s => (toPt ? s.pt : s.es).split(' ')));
+          const distractors = otherWords.filter(w => !targetTokens.includes(w)).slice(0, 4);
+          generated.push({
+            type: 'word_bank',
+            badge: '🧩 Montar Frase',
+            prompt: toPt ? 'Traduza para o português:' : `Monte em espanhol: "${sent.pt}"`,
+            sourceEs: toPt ? sent.es : null,
+            targetTokens,
+            distractors,
+            tip: sent.tip
+          });
+        } else if (t === 'fill_blank') {
+          const blk = pickRandom(allBlanks, 1)[0];
+          generated.push({
+            type: 'fill_blank',
+            badge: '✏️ Preencher Lacuna',
+            prompt: 'Escolha a palavra certa para completar:',
+            sentenceBefore: blk.before,
+            sentenceAfter: blk.after,
+            hintPt: blk.hint,
+            options: blk.opts,
+            answer: blk.ans,
+            tip: blk.tip
+          });
+        } else if (t === 'match_pairs') {
+          const pairs = pickRandom(allVocab, Math.min(4, allVocab.length)).map(v => ({ es: v.es.replace('...', ''), pt: v.pt.replace('...', '') }));
+          generated.push({
+            type: 'match_pairs',
+            badge: '🔗 Combinar Pares',
+            prompt: 'Combine cada palavra em espanhol com sua tradução:',
+            pairs,
+            tip: 'Toque primeiro no termo em espanhol para ouvir a pronúncia!'
+          });
+        } else if (t === 'listening') {
+          const sent = pickRandom(allSentences, 1)[0];
+          const wrongSents = pickRandom(UNITS.flatMap(u => u.sentences).filter(s => s.es !== sent.es), 3).map(s => s.es);
+          generated.push({
+            type: 'listening',
+            badge: '🎧 Escuta',
+            prompt: 'Ouça o áudio e toque na frase correta:',
+            audioText: sent.es,
+            mode: 'choice',
+            options: [sent.es, ...wrongSents],
+            answer: sent.es,
+            translationPt: sent.pt,
+            tip: sent.tip
+          });
+        } else if (t === 'type_answer') {
+          const cleanVocab = allVocab.filter(v => !v.es.includes('...') && !v.es.includes('¿'));
+          const item = pickRandom(cleanVocab.length ? cleanVocab : allVocab, 1)[0];
+          const cleanEs = item.es.replace('...', '').replace(/[¿?¡!]/g, '');
+          generated.push({
+            type: 'type_answer',
+            badge: '⌨️ Escrever em Espanhol',
+            prompt: `Escreva em espanhol: "${item.pt}"`,
+            hintPt: `Dica: começa com "${cleanEs.slice(0, 2)}..."`,
+            accepted: [cleanEs, cleanEs.normalize('NFD').replace(/[\u0300-\u036f]/g, '')],
+            displayAnswer: cleanEs,
+            tip: `"${cleanEs}" significa "${item.pt}".`
+          });
+        }
+      }
+      return generated;
+    }
+
+    // ==================== AUDIO & TTS ====================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSfx(type) {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        if (type === 'correct') {
+          [523.25, 659.25].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.08);
+            gain.gain.setValueAtTime(0.14, now + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now + i * 0.08); osc.stop(now + i * 0.08 + 0.23);
+          });
+        } else if (type === 'wrong') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(160, now + 0.22);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.26);
+        } else if (type === 'tap') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.06);
+        } else if (type === 'complete') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.09);
+            gain.gain.setValueAtTime(0.14, now + i * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.35);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now + i * 0.09); osc.stop(now + i * 0.09 + 0.36);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function speakSpanish(text, rate = 0.95) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'es-ES';
+        utter.rate = rate;
+        const voices = window.speechSynthesis.getVoices();
+        const esVoice = voices.find(v => v.lang.startsWith('es'));
+        if (esVoice) utter.voice = esVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    // ==================== CHART.JS DAILY EVOLUTION ====================
+    let evolutionChart = null;
+
+    function renderEvolutionChart() {
+      const canvas = document.getElementById('evolution-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const labels = [];
+      const data = [];
+      const today = new Date();
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(today);
+        d.setDate(today.getDate() - i);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        const key = `${y}-${m}-${day}`;
+        labels.push(i === 0 ? 'Hoje' : `${day}/${m}`);
+        data.push(state.dailyScores[key] || 0);
+      }
+
+      if (evolutionChart) {
+        evolutionChart.destroy();
+      }
+
+      evolutionChart = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'XP Diário',
+            data,
+            backgroundColor: labels.map((_, idx) => idx === 6 ? '#58cc02' : '#1cb0f6'),
+            borderRadius: 8,
+            borderSkipped: false
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.parsed.y} XP`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              suggestedMax: 50,
+              grid: { color: '#f1f5f9' },
+              ticks: { font: { family: 'Nunito', weight: '700' } }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: 'Nunito', weight: '700' } }
+            }
+          }
+        }
+      });
+    }
+
+    // ==================== HOME & SCREENS ====================
+    function showWelcomeScreen() {
+      document.getElementById('home-screen').classList.add('hidden');
+      document.getElementById('lesson-screen').classList.add('hidden');
+      document.getElementById('complete-screen').classList.add('hidden');
+      document.getElementById('welcome-screen').classList.remove('hidden');
+      document.getElementById('welcome-screen').classList.add('flex');
+      document.getElementById('welcome-name-input').value = state.userName || '';
+    }
+
+    function showHomeScreen() {
+      document.getElementById('welcome-screen').classList.add('hidden');
+      document.getElementById('welcome-screen').classList.remove('flex');
+      document.getElementById('lesson-screen').classList.add('hidden');
+      document.getElementById('lesson-screen').classList.remove('flex');
+      document.getElementById('complete-screen').classList.add('hidden');
+      document.getElementById('complete-screen').classList.remove('flex');
+      document.getElementById('home-screen').classList.remove('hidden');
+      document.getElementById('home-screen').classList.add('flex');
+      renderHeaderStats();
+      renderUnits();
+    }
+
+    function renderHeaderStats() {
+      const name = getDisplayName();
+      const todayKey = getTodayKey();
+      const todayXp = state.dailyScores[todayKey] || 0;
+
+      document.getElementById('stat-streak').textContent = state.studyDays.length;
+      document.getElementById('stat-xp').textContent = state.xp;
+      document.getElementById('stat-hearts').textContent = state.hearts;
+      document.getElementById('btn-sound-toggle').textContent = state.soundEnabled ? '🔊' : '🔇';
+      document.getElementById('hero-greeting').textContent = `¡Hola, ${name}! Bora praticar?`;
+
+      const goalPct = Math.min(100, Math.round((todayXp / 50) * 100));
+      document.getElementById('today-xp-label').textContent = `${todayXp} / 50 XP`;
+      document.getElementById('daily-goal-bar').style.width = `${goalPct}%`;
+      document.getElementById('chart-today-badge').textContent = `Hoje: ${todayXp} XP`;
+
+      // 3-day test status
+      const nextMilestone = state.completedMilestones.length + 1;
+      const daysNeeded = nextMilestone * 3;
+      const daysDone = state.studyDays.length;
+      const isUnlocked = daysDone >= daysNeeded;
+
+      const badge = document.getElementById('three-day-badge');
+      const card = document.getElementById('three-day-card');
+      const btn = document.getElementById('btn-start-3day-test');
+      if (isUnlocked) {
+        badge.textContent = `Ciclo ${nextMilestone} Liberado!`;
+        card.className = 'border-2 border-purple-400 bg-purple-100 rounded-2xl p-3.5 flex flex-col justify-between gap-2 animate-pop';
+        btn.textContent = `Fazer Teste do Ciclo ${nextMilestone} 🎯`;
+      } else {
+        const mod = daysDone % 3;
+        badge.textContent = `${mod} / 3 dias`;
+        card.className = 'border-2 border-purple-200 bg-purple-50/60 rounded-2xl p-3.5 flex flex-col justify-between gap-2';
+        btn.textContent = 'Praticar Teste de 3 Dias';
+      }
+    }
+
+    function renderUnits() {
+      const container = document.getElementById('units-list');
+      container.innerHTML = '';
+
+      UNITS.forEach((unit, idx) => {
+        const timesDone = state.unitCompletions[unit.id] || 0;
+        const isDone = state.completedUnits.includes(unit.id);
+        const offsetClass = idx % 2 === 0 ? 'translate-x-0' : (idx % 4 === 1 ? 'translate-x-5 sm:translate-x-8' : '-translate-x-5 sm:-translate-x-8');
+
+        const card = document.createElement('div');
+        card.className = 'rounded-3xl border-2 border-gray-200 overflow-hidden bg-white shadow-xs';
+        card.innerHTML = `
+          <div class="px-4 py-3.5 text-white flex items-center justify-between gap-3" style="background-color: ${unit.color};">
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold uppercase tracking-wider opacity-90">Unidade ${unit.number}</div>
+              <div class="text-base sm:text-lg font-black truncate">${unit.title}</div>
+              <div class="text-xs font-semibold opacity-90 truncate">${unit.subtitle}</div>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-extrabold bg-white/20 backdrop-blur-xs">
+              ${isDone ? `✓ ${timesDone}x` : '8 exercícios'}
+            </span>
+          </div>
+          <div class="py-5 px-4 flex flex-col items-center justify-center bg-[#fcfdfd] gap-3">
+            <button type="button" data-start-unit="${unit.id}" class="path-node ${offsetClass}" style="background-color: ${unit.color}; box-shadow: 0 6px 0 ${unit.darkColor};" aria-label="Iniciar Unidade ${unit.number}">
+              <span class="text-3xl">${unit.icon}</span>
+              ${isDone ? '<span class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-amber-400 border-2 border-white text-xs flex items-center justify-center shadow-xs">⭐</span>' : ''}
+            </button>
+            <button type="button" data-start-unit="${unit.id}" class="px-5 py-2 rounded-xl btn-3d btn-outline text-xs font-extrabold uppercase tracking-wide">
+              ${isDone ? 'Nova Variação' : 'Começar Lição'}
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll('[data-start-unit]').forEach(btn => {
+        btn.addEventListener('click', () => startLesson('unit', btn.dataset.startUnit));
+      });
+    }
+
+    function renderVocab() {
+      const filtersEl = document.getElementById('vocab-filters');
+      const gridEl = document.getElementById('vocab-grid');
+
+      const filterBtns = [
+        { id: 'all', label: 'Todas' },
+        ...UNITS.map(u => ({ id: u.id, label: `Unid. ${u.number}` }))
+      ];
+
+      filtersEl.innerHTML = filterBtns.map(f => `
+        <button type="button" data-vfilter="${f.id}" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold border-2 transition ${state.vocabFilter === f.id ? 'bg-sky-100 border-sky-400 text-[#1899d6]' : 'bg-white border-gray-200 text-gray-500'}">
+          ${f.label}
+        </button>
+      `).join('');
+
+      filtersEl.querySelectorAll('[data-vfilter]').forEach(b => {
+        b.addEventListener('click', () => {
+          state.vocabFilter = b.dataset.vfilter;
+          renderVocab();
+        });
+      });
+
+      const items = UNITS
+        .filter(u => state.vocabFilter === 'all' || u.id === state.vocabFilter)
+        .flatMap(u => u.vocab);
+
+      gridEl.innerHTML = items.map(item => `
+        <button type="button" data-speak="${item.es.replace(/"/g, '&quot;')}" class="btn-3d btn-outline rounded-2xl p-3.5 flex items-center gap-3 text-left">
+          <span class="text-2xl shrink-0">${item.emoji}</span>
+          <div class="flex-1 min-w-0">
+            <div class="font-black text-gray-800 text-sm sm:text-base truncate">${item.es}</div>
+            <div class="text-xs font-bold text-gray-500 truncate">${item.pt}</div>
+          </div>
+          <span class="text-sky-500 text-lg shrink-0">🔊</span>
+        </button>
+      `).join('');
+
+      gridEl.querySelectorAll('[data-speak]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playSfx('tap');
+          speakSpanish(btn.dataset.speak);
+        });
+      });
+    }
+
+    function renderProfile() {
+      document.getElementById('profile-user-name').textContent = getDisplayName();
+      document.getElementById('profile-xp').textContent = `${state.xp} XP`;
+      document.getElementById('profile-days').textContent = `${state.studyDays.length} dia(s) estudado(s)`;
+
+      renderEvolutionChart();
+
+      const list = document.getElementById('achievements-list');
+      list.innerHTML = ACHIEVEMENTS.map(a => {
+        const unlocked = a.check(state);
+        return `
+          <div class="border-2 ${unlocked ? 'border-amber-300 bg-amber-50/60' : 'border-gray-200 bg-gray-50 opacity-70'} rounded-2xl p-3.5 flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-xl ${unlocked ? 'bg-amber-400 text-white' : 'bg-gray-200 text-gray-400'} flex items-center justify-center text-2xl shrink-0">
+              ${a.icon}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="font-black text-gray-800 text-sm">${a.title}</div>
+              <div class="text-xs font-semibold text-gray-500">${a.desc}</div>
+            </div>
+            <span class="text-xs font-extrabold ${unlocked ? 'text-amber-600' : 'text-gray-400'}">
+              ${unlocked ? 'Desbloqueada' : 'Bloqueada'}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.getElementById('tab-learn').classList.toggle('hidden', tabName !== 'learn');
+      document.getElementById('tab-vocab').classList.toggle('hidden', tabName !== 'vocab');
+      document.getElementById('tab-profile').classList.toggle('hidden', tabName !== 'profile');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = `nav-tab flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-xl font-extrabold text-xs border-2 transition ${
+          active ? 'text-[#1cb0f6] bg-sky-50 border-sky-200' : 'text-gray-500 border-transparent hover:bg-gray-50'
+        }`;
+      });
+
+      if (tabName === 'vocab') renderVocab();
+      if (tabName === 'profile') renderProfile();
+    }
+
+    // ==================== LESSON ENGINE ====================
+    let lesson = null;
+
+    function startLesson(mode, unitId = null) {
+      if (state.hearts <= 0) {
+        showOutOfHeartsModal(() => {
+          state.hearts = 5;
+          saveState();
+          renderHeaderStats();
+          startLesson(mode, unitId);
+        });
+        return;
+      }
+
+      let title = '';
+      let exercises = [];
+      let unitRef = null;
+
+      if (mode === 'unit') {
+        unitRef = UNITS.find(u => u.id === unitId);
+        if (!unitRef) return;
+        title = `Unidade ${unitRef.number}: ${unitRef.title}`;
+        exercises = buildDynamicExercises([unitRef], 8);
+      } else if (mode === 'mixed') {
+        title = 'Treino Variado';
+        exercises = buildDynamicExercises(UNITS, 8);
+      } else if (mode === 'test3day') {
+        title = 'Teste de Revisão (Ciclo de 3 Dias)';
+        exercises = buildDynamicExercises(UNITS, 10);
+      }
+
+      lesson = {
+        mode,
+        unit: unitRef,
+        title,
+        exercises,
+        index: 0,
+        correctCount: 0,
+        checked: false,
+        userAnswer: null,
+        selectedBankIndices: [],
+        matchState: null
+      };
+
+      document.getElementById('home-screen').classList.add('hidden');
+      document.getElementById('complete-screen').classList.add('hidden');
+      document.getElementById('lesson-screen').classList.remove('hidden');
+      document.getElementById('lesson-screen').classList.add('flex');
+
+      renderExercise();
+    }
+
+    function updateLessonChrome() {
+      const total = lesson.exercises.length;
+      const pct = Math.round((lesson.index / total) * 100);
+      document.getElementById('lesson-progress-bar').style.width = `${pct}%`;
+      document.getElementById('lesson-hearts').textContent = state.hearts;
+      document.getElementById('exercise-counter').textContent = `${lesson.index + 1} / ${total}`;
+
+      const footer = document.getElementById('lesson-footer');
+      footer.className = 'border-t-2 border-gray-100 px-4 py-4 safe-bottom bg-white transition-colors duration-200';
+      document.getElementById('footer-check-state').classList.remove('hidden');
+      document.getElementById('footer-feedback-state').classList.add('hidden');
+      document.getElementById('btn-check-answer').disabled = true;
+    }
+
+    function renderExercise() {
+      lesson.checked = false;
+      lesson.userAnswer = null;
+      lesson.selectedBankIndices = [];
+      lesson.matchState = null;
+
+      updateLessonChrome();
+
+      const ex = lesson.exercises[lesson.index];
+      document.getElementById('exercise-type-badge').textContent = ex.badge;
+
+      const body = document.getElementById('exercise-body');
+      body.innerHTML = '';
+
+      if (ex.type === 'visual_choice') renderVisualChoice(body, ex);
+      else if (ex.type === 'word_bank') renderWordBank(body, ex);
+      else if (ex.type === 'fill_blank') renderFillBlank(body, ex);
+      else if (ex.type === 'match_pairs') renderMatchPairs(body, ex);
+      else if (ex.type === 'listening') renderListening(body, ex);
+      else if (ex.type === 'type_answer') renderTypeAnswer(body, ex);
+    }
+
+    function renderVisualChoice(body, ex) {
+      const wrap = document.createElement('div');
+      wrap.className = 'space-y-5 animate-pop';
+      wrap.innerHTML = `
+        <h2 class="text-xl sm:text-2xl font-black text-gray-800 leading-snug">${ex.prompt}</h2>
+        <div class="grid grid-cols-2 gap-3">
+          ${ex.options.map(opt => `
+            <button type="button" data-opt="${opt.label.replace(/"/g, '&quot;')}" data-es="${opt.es.replace(/"/g, '&quot;')}" class="btn-3d btn-outline rounded-2xl p-4 flex flex-col items-center justify-center gap-2 min-h-[124px]">
+              <span class="text-4xl">${opt.emoji}</span>
+              <span class="font-extrabold text-sm sm:text-base text-center">${opt.label}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      body.appendChild(wrap);
+
+      wrap.querySelectorAll('[data-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (lesson.checked) return;
+          playSfx('tap');
+          speakSpanish(btn.dataset.es);
+          wrap.querySelectorAll('[data-opt]').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          lesson.userAnswer = btn.dataset.opt;
+          document.getElementById('btn-check-answer').disabled = false;
+        });
+      });
+    }
+
+    function renderWordBank(body, ex) {
+      const pool = shuffle([...ex.targetTokens, ...ex.distractors]);
+      const wrap = document.createElement('div');
+      wrap.className = 'space-y-5 animate-pop flex flex-col justify-between h-full';
+      wrap.innerHTML = `
+        <div class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-black text-gray-800 leading-snug">${ex.prompt}</h2>
+          ${ex.sourceEs ? `
+            <div class="flex items-center gap-3 bg-gray-50 border-2 border-gray-200 rounded-2xl p-3.5">
+              <button type="button" id="wb-speak-btn" class="w-11 h-11 rounded-xl btn-3d btn-blue flex items-center justify-center text-xl shrink-0" title="Ouvir frase">
+                🔊
+              </button>
+              <span class="font-extrabold text-base sm:text-lg text-gray-800">${ex.sourceEs}</span>
+            </div>
+          ` : ''}
+          <div id="wb-tray" class="min-h-[68px] border-y-2 border-gray-200 py-3 flex flex-wrap gap-2 items-center content-start">
+            <span class="text-sm font-bold text-gray-400">Toque nas palavras abaixo...</span>
+          </div>
+        </div>
+        <div id="wb-pool" class="flex flex-wrap gap-2.5 justify-center pt-2 pb-2"></div>
+      `;
+      body.appendChild(wrap);
+
+      if (ex.sourceEs) {
+        document.getElementById('wb-speak-btn').addEventListener('click', () => speakSpanish(ex.sourceEs));
+        speakSpanish(ex.sourceEs);
+      }
+
+      function updateWordBankUI() {
+        const trayEl = document.getElementById('wb-tray');
+        const poolEl = document.getElementById('wb-pool');
+
+        trayEl.innerHTML = lesson.selectedBankIndices.length === 0
+          ? '<span class="text-sm font-bold text-gray-400">Toque nas palavras abaixo...</span>'
+          : lesson.selectedBankIndices.map((poolIdx, pos) => `<button type="button" data-tray-pos="${pos}" class="word-chip">${pool[poolIdx]}</button>`).join('');
+
+        poolEl.innerHTML = pool.map((word, idx) => {
+          const used = lesson.selectedBankIndices.includes(idx);
+          return `<button type="button" data-pool-idx="${idx}" class="word-chip ${used ? 'chip-used' : ''}">${word}</button>`;
+        }).join('');
+
+        trayEl.querySelectorAll('[data-tray-pos]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (lesson.checked) return;
+            playSfx('tap');
+            lesson.selectedBankIndices.splice(Number(btn.dataset.trayPos), 1);
+            updateWordBankUI();
+          });
+        });
+
+        poolEl.querySelectorAll('[data-pool-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (lesson.checked) return;
+            playSfx('tap');
+            const idx = Number(btn.dataset.poolIdx);
+            if (!lesson.selectedBankIndices.includes(idx)) {
+              lesson.selectedBankIndices.push(idx);
+              updateWordBankUI();
+            }
+          });
+        });
+
+        lesson.userAnswer = lesson.selectedBankIndices.map(i => pool[i]);
+        document.getElementById('btn-check-answer').disabled = lesson.selectedBankIndices.length === 0;
+      }
+      updateWordBankUI();
+    }
+
+    function renderFillBlank(body, ex) {
+      const wrap = document.createElement('div');
+      wrap.className = 'space-y-5 animate-pop';
+      wrap.innerHTML = `
+        <h2 class="text-xl sm:text-2xl font-black text-gray-800 leading-snug">${ex.prompt}</h2>
+        <div class="border-2 border-gray-200 rounded-2xl p-4 bg-gray-50 space-y-2">
+          <div class="text-lg sm:text-xl font-black text-gray-800 leading-relaxed">
+            ${ex.sentenceBefore}
+            <span id="fb-slot" class="inline-block min-w-[76px] px-3 py-0.5 mx-1 border-b-4 border-sky-400 text-[#1899d6] text-center bg-white rounded-lg">_____</span>
+            ${ex.sentenceAfter}
+          </div>
+          <div class="text-xs font-bold text-gray-500">Tradução: "${ex.hintPt}"</div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          ${shuffle(ex.options).map(opt => `
+            <button type="button" data-fb="${opt}" class="btn-3d btn-outline rounded-2xl py-3.5 px-4 font-extrabold text-base">
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+      `;
+      body.appendChild(wrap);
+
+      wrap.querySelectorAll('[data-fb]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (lesson.checked) return;
+          playSfx('tap');
+          speakSpanish(btn.dataset.fb);
+          wrap.querySelectorAll('[data-fb]').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          document.getElementById('fb-slot').textContent = btn.dataset.fb;
+          lesson.userAnswer = btn.dataset.fb;
+          document.getElementById('btn-check-answer').disabled = false;
+        });
+      });
+    }
+
+    function renderMatchPairs(body, ex) {
+      const leftItems = shuffle(ex.pairs.map((p, i) => ({ id: i, text: p.es })));
+      const rightItems = shuffle(ex.pairs.map((p, i) => ({ id: i, text: p.pt })));
+
+      lesson.matchState = {
+        selectedLeft: null,
+        selectedRight: null,
+        matchedIds: new Set()
+      };
+
+      const wrap = document.createElement('div');
+      wrap.className = 'space-y-4 animate-pop';
+      wrap.innerHTML = `
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-gray-800 leading-snug">${ex.prompt}</h2>
+          <p class="text-xs font-bold text-gray-400 mt-1">Toque em um par de cada coluna para combinar.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div class="space-y-2.5">
+            ${leftItems.map(item => `
+              <button type="button" data-side="left" data-id="${item.id}" data-text="${item.text}" class="w-full py-3.5 px-3 rounded-2xl btn-3d btn-outline font-extrabold text-sm sm:text-base">
+                ${item.text}
+              </button>
+            `).join('')}
+          </div>
+          <div class="space-y-2.5">
+            ${rightItems.map(item => `
+              <button type="button" data-side="right" data-id="${item.id}" class="w-full py-3.5 px-3 rounded-2xl btn-3d btn-outline font-extrabold text-sm sm:text-base">
+                ${item.text}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      body.appendChild(wrap);
+      document.getElementById('btn-check-answer').disabled = true;
+
+      function tryMatch() {
+        const ms = lesson.matchState;
+        if (ms.selectedLeft === null || ms.selectedRight === null) return;
+
+        const leftBtn = wrap.querySelector(`[data-side="left"][data-id="${ms.selectedLeft}"]`);
+        const rightBtn = wrap.querySelector(`[data-side="right"][data-id="${ms.selectedRight}"]`);
+
+        if (ms.selectedLeft === ms.selectedRight) {
+          playSfx('correct');
+          ms.matchedIds.add(ms.selectedLeft);
+          leftBtn.classList.remove('selected');
+          rightBtn.classList.remove('selected');
+          leftBtn.classList.add('correct-card');
+          rightBtn.classList.add('correct-card');
+          leftBtn.disabled = true;
+          rightBtn.disabled = true;
+          ms.selectedLeft = null;
+          ms.selectedRight = null;
+
+          if (ms.matchedIds.size === ex.pairs.length) {
+            lesson.userAnswer = 'ALL_MATCHED';
+            document.getElementById('btn-check-answer').disabled = false;
+            checkCurrentAnswer();
+          }
+        } else {
+          playSfx('wrong');
+          leftBtn.classList.add('wrong-card', 'animate-shake');
+          rightBtn.classList.add('wrong-card', 'animate-shake');
+          setTimeout(() => {
+            leftBtn.classList.remove('selected', 'wrong-card', 'animate-shake');
+            rightBtn.classList.remove('selected', 'wrong-card', 'animate-shake');
+          }, 420);
+          ms.selectedLeft = null;
+          ms.selectedRight = null;
+        }
+      }
+
+      wrap.querySelectorAll('[data-side]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (lesson.checked) return;
+          const id = Number(btn.dataset.id);
+          const side = btn.dataset.side;
+          if (lesson.matchState.matchedIds.has(id)) return;
+
+          playSfx('tap');
+          if (side === 'left') {
+            speakSpanish(btn.dataset.text);
+            wrap.querySelectorAll('[data-side="left"]').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            lesson.matchState.selectedLeft = id;
+          } else {
+            wrap.querySelectorAll('[data-side="right"]').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            lesson.matchState.selectedRight = id;
+          }
+          tryMatch();
+        });
+      });
+    }
+
+    function renderListening(body, ex) {
+      const wrap = document.createElement('div');
+      wrap.className = 'space-y-5 animate-pop';
+      wrap.innerHTML = `
+        <h2 class="text-xl sm:text-2xl font-black text-gray-800 leading-snug">${ex.prompt}</h2>
+        <div class="flex items-center justify-center gap-3 py-2">
+          <button type="button" id="listen-normal" class="btn-3d btn-blue rounded-2xl px-6 py-4 flex items-center gap-2 font-extrabold text-base">
+            <span class="text-2xl">🔊</span>
+            <span>Ouvir</span>
+          </button>
+          <button type="button" id="listen-slow" class="btn-3d btn-outline rounded-2xl px-4 py-4 flex items-center gap-1.5 font-extrabold text-base" title="Ouvir devagar">
+            <span class="text-xl">🐢</span>
+            <span class="text-xs uppercase">Lento</span>
+          </button>
+        </div>
+        <div id="listen-area"></div>
+      `;
+      body.appendChild(wrap);
+
+      document.getElementById('listen-normal').addEventListener('click', () => speakSpanish(ex.audioText, 0.95));
+      document.getElementById('listen-slow').addEventListener('click', () => speakSpanish(ex.audioText, 0.62));
+      setTimeout(() => speakSpanish(ex.audioText, 0.95), 250);
+
+      const area = document.getElementById('listen-area');
+      const opts = shuffle(ex.options);
+      area.innerHTML = `
+        <div class="space-y-2.5">
+          ${opts.map(o => `
+            <button type="button" data-lopt="${o.replace(/"/g, '&quot;')}" class="w-full text-left btn-3d btn-outline rounded-2xl px-4 py-3.5 font-extrabold text-sm sm:text-base">
+              ${o}
+            </button>
+          `).join('')}
+        </div>
+      `;
+      area.querySelectorAll('[data-lopt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (lesson.checked) return;
+          playSfx('tap');
+          area.querySelectorAll('[data-lopt]').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          lesson.userAnswer = btn.dataset.lopt;
+          document.getElementById('btn-check-answer').disabled = false;
+        });
+      });
+    }
+
+    function renderTypeAnswer(body, ex) {
+      const accents = ['á', 'é', 'í', 'ó', 'ú', 'ñ', '¿', '¡'];
+      const wrap = document.createElement('div');
+      wrap.className = 'space-y-4 animate-pop';
+      wrap.innerHTML = `
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-gray-800 leading-snug">${ex.prompt}</h2>
+          <p class="text-xs font-bold text-gray-400 mt-1">${ex.hintPt}</p>
+        </div>
+        <textarea id="type-input" rows="3" placeholder="Digite sua resposta aqui..." class="w-full rounded-2xl border-2 border-gray-200 bg-gray-50 p-4 font-bold text-base text-gray-800 focus:outline-none focus:border-sky-400 focus:bg-white transition resize-none"></textarea>
+        <div class="flex flex-wrap gap-1.5">
+          ${accents.map(ch => `
+            <button type="button" data-accent="${ch}" class="px-3 py-1.5 rounded-xl btn-3d btn-outline font-extrabold text-sm">
+              ${ch}
+            </button>
+          `).join('')}
+        </div>
+      `;
+      body.appendChild(wrap);
+
+      const input = document.getElementById('type-input');
+      input.addEventListener('input', () => {
+        lesson.userAnswer = input.value;
+        document.getElementById('btn-check-answer').disabled = input.value.trim().length === 0;
+      });
+
+      wrap.querySelectorAll('[data-accent]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (lesson.checked) return;
+          playSfx('tap');
+          const start = input.selectionStart || input.value.length;
+          const end = input.selectionEnd || input.value.length;
+          input.value = input.value.slice(0, start) + btn.dataset.accent + input.value.slice(end);
+          input.focus();
+          input.selectionStart = input.selectionEnd = start + 1;
+          lesson.userAnswer = input.value;
+          document.getElementById('btn-check-answer').disabled = input.value.trim().length === 0;
+        });
+      });
+    }
+
+    // ==================== CHECKING & PERSONALIZED FEEDBACK ====================
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .trim()
+        .replace(/[.,!?¡¿]/g, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    function checkCurrentAnswer() {
+      if (lesson.checked) return;
+      lesson.checked = true;
+
+      const ex = lesson.exercises[lesson.index];
+      let isCorrect = false;
+      let correctDisplay = '';
+
+      if (ex.type === 'visual_choice' || ex.type === 'fill_blank') {
+        isCorrect = lesson.userAnswer === ex.answer;
+        correctDisplay = ex.answer;
+      } else if (ex.type === 'word_bank') {
+        const userJoined = (lesson.userAnswer || []).join(' ');
+        const targetJoined = ex.targetTokens.join(' ');
+        isCorrect = normalizeText(userJoined) === normalizeText(targetJoined);
+        correctDisplay = targetJoined;
+      } else if (ex.type === 'match_pairs') {
+        isCorrect = true;
+        correctDisplay = 'Todos os pares combinados!';
+      } else if (ex.type === 'listening') {
+        isCorrect = lesson.userAnswer === ex.answer;
+        correctDisplay = `${ex.answer} (${ex.translationPt})`;
+      } else if (ex.type === 'type_answer') {
+        const normUser = normalizeText(lesson.userAnswer || '');
+        isCorrect = ex.accepted.some(a => normalizeText(a) === normUser);
+        correctDisplay = ex.displayAnswer;
+      }
+
+      if (isCorrect) {
+        lesson.correctCount++;
+        playSfx('correct');
+      } else {
+        state.hearts = Math.max(0, state.hearts - 1);
+        saveState();
+        document.getElementById('lesson-hearts').textContent = state.hearts;
+        playSfx('wrong');
+      }
+
+      showFeedbackBanner(isCorrect, correctDisplay, ex.tip);
+
+      if (state.hearts === 0) {
+        setTimeout(() => {
+          showOutOfHeartsModal(() => {
+            state.hearts = 5;
+            saveState();
+            document.getElementById('lesson-hearts').textContent = state.hearts;
+          }, () => {
+            showHomeScreen();
+          });
+        }, 500);
+      }
+    }
+
+    function showFeedbackBanner(isCorrect, correctDisplay, tip) {
+      const name = getDisplayName();
+      const footer = document.getElementById('lesson-footer');
+      document.getElementById('footer-check-state').classList.add('hidden');
+      document.getElementById('footer-feedback-state').classList.remove('hidden');
+
+      const icon = document.getElementById('feedback-icon');
+      const title = document.getElementById('feedback-title');
+      const detail = document.getElementById('feedback-detail');
+      const nextBtn = document.getElementById('btn-next-exercise');
+
+      if (isCorrect) {
+        const praises = [
+          `¡Excelente, ${name}!`,
+          `¡Muy bien, ${name}!`,
+          `¡Perfecto, ${name}!`,
+          `Mandou bem, ${name}!`
+        ];
+        footer.className = 'border-t-2 border-lime-200 px-4 py-4 safe-bottom bg-[#d7ffb8] transition-colors duration-200';
+        icon.className = 'w-9 h-9 rounded-full bg-white text-[#58cc02] flex items-center justify-center text-lg font-black shrink-0 mt-0.5';
+        icon.textContent = '✓';
+        title.className = 'font-black text-lg leading-tight text-[#46a302]';
+        title.textContent = praises[Math.floor(Math.random() * praises.length)];
+        detail.className = 'text-sm font-bold mt-0.5 text-[#46a302]';
+        detail.textContent = tip || '';
+        nextBtn.className = 'w-full py-3.5 rounded-2xl btn-3d btn-green font-extrabold text-base uppercase tracking-wide';
+      } else {
+        const encouragements = [
+          `Quase lá, ${name}! Não desista:`,
+          `Força, ${name}! Na próxima você acerta:`,
+          `Tudo bem errar, ${name}! Veja a resposta:`
+        ];
+        footer.className = 'border-t-2 border-rose-200 px-4 py-4 safe-bottom bg-[#ffdfe0] transition-colors duration-200';
+        icon.className = 'w-9 h-9 rounded-full bg-white text-[#ea2b2b] flex items-center justify-center text-lg font-black shrink-0 mt-0.5';
+        icon.textContent = '✕';
+        title.className = 'font-black text-lg leading-tight text-[#ea2b2b]';
+        title.textContent = encouragements[Math.floor(Math.random() * encouragements.length)];
+        detail.className = 'text-sm font-bold mt-0.5 text-[#ea2b2b]';
+        detail.innerHTML = `<span class="underline">${correctDisplay}</span>${tip ? `<div class="text-xs mt-1 opacity-90">${tip}</div>` : ''}`;
+        nextBtn.className = 'w-full py-3.5 rounded-2xl btn-3d btn-red font-extrabold text-base uppercase tracking-wide';
+      }
+    }
+
+    function nextExercise() {
+      lesson.index++;
+      if (lesson.index >= lesson.exercises.length) {
+        completeLesson();
+      } else {
+        renderExercise();
+      }
+    }
+
+    function skipExercise() {
+      if (lesson.checked) return;
+      playSfx('tap');
+      nextExercise();
+    }
+
+    function completeLesson() {
+      const name = getDisplayName();
+      const total = lesson.exercises.length;
+      const accuracy = Math.round((lesson.correctCount / total) * 100);
+      const earnedXp = (lesson.mode === 'test3day' ? 30 : 15) + lesson.correctCount * 3;
+
+      const todayKey = getTodayKey();
+      state.xp += earnedXp;
+      state.dailyScores[todayKey] = (state.dailyScores[todayKey] || 0) + earnedXp;
+      if (!state.studyDays.includes(todayKey)) {
+        state.studyDays.push(todayKey);
+      }
+
+      if (lesson.mode === 'unit' && lesson.unit) {
+        if (!state.completedUnits.includes(lesson.unit.id)) {
+          state.completedUnits.push(lesson.unit.id);
+        }
+        state.unitCompletions[lesson.unit.id] = (state.unitCompletions[lesson.unit.id] || 0) + 1;
+      }
+
+      if (lesson.mode === 'test3day') {
+        const nextMilestone = state.completedMilestones.length + 1;
+        if (!state.completedMilestones.includes(nextMilestone)) {
+          state.completedMilestones.push(nextMilestone);
+        }
+      }
+
+      saveState();
+
+      document.getElementById('lesson-screen').classList.add('hidden');
+      document.getElementById('lesson-screen').classList.remove('flex');
+      document.getElementById('complete-screen').classList.remove('hidden');
+      document.getElementById('complete-screen').classList.add('flex');
+
+      document.getElementById('complete-title').textContent = `¡Parabéns, ${name}!`;
+      document.getElementById('complete-unit-name').textContent = lesson.title;
+      document.getElementById('complete-xp').textContent = `+${earnedXp} XP`;
+      document.getElementById('complete-accuracy').textContent = `${accuracy}%`;
+
+      const nextMilestone = state.completedMilestones.length + 1;
+      const showMilestone = lesson.mode !== 'test3day' && state.studyDays.length >= nextMilestone * 3;
+      document.getElementById('complete-milestone-banner').classList.toggle('hidden', !showMilestone);
+
+      playSfx('complete');
+      try {
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 85, spread: 70, origin: { y: 0.6 } });
+        }
+      } catch (e) {}
+    }
+
+    // ==================== MODALS ====================
+    function showModal({ emoji, title, message, actions, extraHtml = '' }) {
+      const modal = document.getElementById('app-modal');
+      document.getElementById('modal-emoji').textContent = emoji;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+
+      const extraEl = document.getElementById('modal-extra');
+      if (extraHtml) {
+        extraEl.innerHTML = extraHtml;
+        extraEl.classList.remove('hidden');
+      } else {
+        extraEl.innerHTML = '';
+        extraEl.classList.add('hidden');
+      }
+
+      const actionsEl = document.getElementById('modal-actions');
+      actionsEl.innerHTML = '';
+      actions.forEach(a => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full py-3 rounded-2xl btn-3d font-extrabold text-sm uppercase tracking-wide ${a.cls}`;
+        btn.textContent = a.label;
+        btn.addEventListener('click', () => {
+          modal.classList.add('hidden');
+          if (a.onClick) a.onClick();
+        });
+        actionsEl.appendChild(btn);
+      });
+
+      modal.classList.remove('hidden');
+    }
+
+    function showOutOfHeartsModal(onRecover, onExit) {
+      const name = getDisplayName();
+      showModal({
+        emoji: '💔',
+        title: `Calma, ${name}!`,
+        message: 'Você ficou sem vidas, mas pode recuperar todas gratuitamente para continuar.',
+        actions: [
+          { label: 'Recuperar 5 Vidas ❤️', cls: 'btn-green', onClick: onRecover },
+          ...(onExit ? [{ label: 'Voltar ao Início', cls: 'btn-outline', onClick: onExit }] : [{ label: 'Agora não', cls: 'btn-outline' }])
+        ]
+      });
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    document.getElementById('btn-welcome-start').addEventListener('click', () => {
+      const val = document.getElementById('welcome-name-input').value.trim();
+      if (!val) {
+        document.getElementById('welcome-name-input').classList.add('border-rose-400', 'animate-shake');
+        setTimeout(() => document.getElementById('welcome-name-input').classList.remove('border-rose-400', 'animate-shake'), 450);
+        return;
+      }
+      state.userName = val;
+      saveState();
+      playSfx('correct');
+      showHomeScreen();
+    });
+
+    document.getElementById('btn-open-welcome').addEventListener('click', showWelcomeScreen);
+
+    document.getElementById('btn-change-name').addEventListener('click', () => {
+      showModal({
+        emoji: '🐶',
+        title: 'Alterar seu nome',
+        message: 'Digite como você gostaria de ser chamado(a) nas lições:',
+        extraHtml: `<input id="modal-name-input" type="text" maxlength="24" value="${getDisplayName().replace(/"/g, '&quot;')}" class="w-full rounded-2xl border-2 border-gray-200 px-4 py-3 font-extrabold text-base text-gray-800 focus:outline-none focus:border-sky-400" />`,
+        actions: [
+          {
+            label: 'Salvar Nome',
+            cls: 'btn-green',
+            onClick: () => {
+              const input = document.getElementById('modal-name-input');
+              if (input && input.value.trim()) {
+                state.userName = input.value.trim();
+                saveState();
+                renderHeaderStats();
+                renderProfile();
+              }
+            }
+          },
+          { label: 'Cancelar', cls: 'btn-outline' }
+        ]
+      });
+    });
+
+    document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      renderHeaderStats();
+      if (state.soundEnabled) playSfx('tap');
+    });
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playSfx('tap');
+        switchTab(btn.dataset.tab);
+      });
+    });
+
+    document.getElementById('btn-mixed-practice').addEventListener('click', () => startLesson('mixed'));
+    document.getElementById('btn-start-3day-test').addEventListener('click', () => startLesson('test3day'));
+
+    document.getElementById('btn-exit-lesson').addEventListener('click', () => {
+      const name = getDisplayName();
+      showModal({
+        emoji: '🐶',
+        title: `Já vai sair, ${name}?`,
+        message: 'Se sair agora, você perderá o progresso desta lição.',
+        actions: [
+          { label: 'Continuar Estudando', cls: 'btn-green' },
+          { label: 'Sair', cls: 'btn-outline text-rose-500', onClick: showHomeScreen }
+        ]
+      });
+    });
+
+    document.getElementById('btn-check-answer').addEventListener('click', checkCurrentAnswer);
+    document.getElementById('btn-next-exercise').addEventListener('click', nextExercise);
+    document.getElementById('btn-skip-exercise').addEventListener('click', skipExercise);
+    document.getElementById('btn-back-home').addEventListener('click', showHomeScreen);
+
+    document.getElementById('btn-reset-progress').addEventListener('click', () => {
+      showModal({
+        emoji: '⚠️',
+        title: 'Resetar progresso?',
+        message: 'Isso zerará seu XP, histórico diário, conquistas e unidades concluídas.',
+        actions: [
+          { label: 'Cancelar', cls: 'btn-outline' },
+          {
+            label: 'Sim, Resetar',
+            cls: 'btn-red',
+            onClick: () => {
+              state.xp = 0;
+              state.hearts = 5;
+              state.completedUnits = [];
+              state.unitCompletions = {};
+              state.dailyScores = {};
+              state.studyDays = [];
+              state.completedMilestones = [];
+              saveState();
+              renderHeaderStats();
+              renderUnits();
+              renderProfile();
+            }
+          }
+        ]
+      });
+    });
+
+    // ==================== INIT ====================
+    if (!state.userName) {
+      showWelcomeScreen();
+    } else {
+      showHomeScreen();
+    }
+  </script>
+</body>
+</html>
